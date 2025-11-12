@@ -22,17 +22,17 @@ export default function DataGrid({
   const headers = Object.keys(data[0]);
 
   return (
-    <div className={`overflow-auto border-2 border-purple-600 rounded-lg ${className}`}>
-      <table className="w-full border-collapse bg-white shadow-lg">
+    <div className={`overflow-x-auto border-2 border-purple-600 rounded-lg ${className}`}>
+      <table className="w-full border-collapse bg-white shadow-lg min-w-[500px]">
         <thead>
           <tr className="bg-purple-800 border-b-2 border-purple-900">
-            <th className="border-r border-purple-600 px-3 py-2 text-center font-bold text-xs text-purple-200 bg-purple-900 w-12">
+            <th className="border-r border-purple-600 px-2 sm:px-3 py-2 text-center font-bold text-xs text-purple-200 bg-purple-900 w-8 sm:w-12">
               #
             </th>
             {headers.map((header, index) => (
               <motion.th
                 key={header}
-                className={`border-r border-purple-600 px-4 py-3 text-left font-bold text-sm uppercase tracking-wide ${
+                className={`border-r border-purple-600 px-3 sm:px-4 py-2 sm:py-3 text-left font-bold text-xs sm:text-sm uppercase tracking-wide ${
                   highlightColumns.includes(header)
                     ? 'bg-purple-400 border-purple-600 border-2 text-white'
                     : 'bg-purple-800 text-black'

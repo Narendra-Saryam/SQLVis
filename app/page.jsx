@@ -213,11 +213,11 @@ export default function Home() {
   const loadedTables = Object.keys(tables).filter(k => tables[k].length > 0);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
       {/* Header Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-4 flex-wrap">
-          <div className="flex flex-col gap-2">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
+          <div className="flex flex-col gap-2 w-full sm:w-auto">
             <label className="text-xs font-semibold text-purple-300">Primary Table:</label>
             <UploadCSV 
               onUpload={(csv, filename) => handleUploadCSV(csv, filename, 'table1')} 
@@ -226,7 +226,7 @@ export default function Home() {
               isUploaded={uploadedFiles.table1}
             />
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 w-full sm:w-auto">
             <label className="text-xs font-semibold text-purple-300">Secondary Table (for JOINs):</label>
             <UploadCSV 
               onUpload={(csv, filename) => handleUploadCSV(csv, filename, 'table2')} 
@@ -235,20 +235,20 @@ export default function Home() {
               isUploaded={uploadedFiles.table2}
             />
           </div>
-          <div className="text-sm text-purple-200 bg-purple-900 p-3 rounded-lg border border-purple-700">
-            <div className="font-semibold text-purple-100 mb-1">Loaded Tables:</div>
-            {loadedTables.length > 0 ? (
-              <ul className="list-disc list-inside">
-                {loadedTables.map(name => (
-                  <li key={name}>
-                    <strong className="text-purple-300">{name}</strong> <span className="text-purple-400">({tables[name].length} rows)</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-purple-400 italic">No tables loaded</p>
-            )}
-          </div>
+        </div>
+        <div className="text-xs sm:text-sm text-purple-200 bg-purple-900 p-2 sm:p-3 rounded-lg border border-purple-700 w-full sm:w-auto">
+          <div className="font-semibold text-purple-100 mb-1">Loaded Tables:</div>
+          {loadedTables.length > 0 ? (
+            <ul className="list-disc list-inside text-xs sm:text-sm">
+              {loadedTables.map(name => (
+                <li key={name} className="truncate">
+                  <strong className="text-purple-300">{name}</strong> <span className="text-purple-400">({tables[name].length} rows)</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-purple-400 italic text-xs sm:text-sm">No tables loaded</p>
+          )}
         </div>
       </div>
 
@@ -278,9 +278,9 @@ export default function Home() {
       {/* Main Content Grid */}
       {executionSteps.length > 0 && (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
             {/* Data Grid(s) */}
-            <div className="lg:col-span-2 space-y-4">
+            <div className="lg:col-span-2 space-y-3 md:space-y-4">
               {/* Show all loaded tables */}
               {loadedTables.map((tableName) => {
                 // Determine if this is the left or right table in a JOIN
@@ -289,8 +289,8 @@ export default function Home() {
                 const isJoinStep = currentStepData?.joinTables;
                 
                 return (
-                  <div key={tableName} className="bg-gradient-to-br from-purple-900 to-purple-950 rounded-lg shadow-2xl p-4 border-2 border-purple-700">
-                    <h2 className="text-xl font-semibold mb-4 text-purple-100">
+                  <div key={tableName} className="bg-gradient-to-br from-purple-900 to-purple-950 rounded-lg shadow-2xl p-3 md:p-4 border-2 border-purple-700">
+                    <h2 className="text-lg md:text-xl font-semibold mb-3 md:mb-4 text-purple-100">
                       Source Table: {tableName}
                     </h2>
                     <DataGrid

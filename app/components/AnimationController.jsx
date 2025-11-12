@@ -18,17 +18,17 @@ export default function AnimationController({
   onSpeedChange,
 }) {
   return (
-    <div className="bg-gradient-to-br from-purple-900 to-purple-950 rounded-lg shadow-2xl p-4 border-2 border-purple-700">
-      <div className="flex items-center justify-between gap-4">
+    <div className="bg-gradient-to-br from-purple-900 to-purple-950 rounded-lg shadow-2xl p-3 sm:p-4 border-2 border-purple-700">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
         {/* Playback controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-center gap-2">
           <button
             onClick={onReset}
             className="p-2 bg-purple-700 hover:bg-purple-600 text-purple-100 rounded-md transition-colors"
             aria-label="Reset animation"
             title="Reset"
           >
-            <RotateCcw size={20} />
+            <RotateCcw size={18} className="sm:w-5 sm:h-5" />
           </button>
           
           <button
@@ -38,7 +38,7 @@ export default function AnimationController({
             aria-label="Previous step"
             title="Previous"
           >
-            <SkipBack size={20} />
+            <SkipBack size={18} className="sm:w-5 sm:h-5" />
           </button>
           
           {isPlaying ? (
@@ -48,7 +48,7 @@ export default function AnimationController({
               aria-label="Pause animation"
               title="Pause"
             >
-              <Pause size={20} />
+              <Pause size={18} className="sm:w-5 sm:h-5" />
             </button>
           ) : (
             <button
@@ -58,7 +58,7 @@ export default function AnimationController({
               aria-label="Play animation"
               title="Play"
             >
-              <Play size={20} />
+              <Play size={18} className="sm:w-5 sm:h-5" />
             </button>
           )}
           
@@ -69,18 +69,18 @@ export default function AnimationController({
             aria-label="Next step"
             title="Next"
           >
-            <SkipForward size={20} />
+            <SkipForward size={18} className="sm:w-5 sm:h-5" />
           </button>
         </div>
 
         {/* Progress indicator */}
-        <div className="flex-1 text-center">
-          <span className="text-sm font-medium text-purple-200">
+        <div className="flex-1 text-center order-first sm:order-none">
+          <span className="text-xs sm:text-sm font-medium text-purple-200">
             Step {currentStep + 1} / {totalSteps}
           </span>
-          <div className="w-full bg-purple-950 rounded-full h-2 mt-2 border border-purple-700">
+          <div className="w-full bg-purple-950 rounded-full h-1.5 sm:h-2 mt-1 sm:mt-2 border border-purple-700">
             <div
-              className="bg-gradient-to-r from-purple-500 to-purple-400 h-2 rounded-full transition-all duration-300 shadow-lg"
+              className="bg-gradient-to-r from-purple-500 to-purple-400 h-1.5 sm:h-2 rounded-full transition-all duration-300 shadow-lg"
               style={{ width: `${((currentStep + 1) / totalSteps) * 100}%` }}
               role="progressbar"
               aria-valuenow={currentStep + 1}
@@ -91,13 +91,13 @@ export default function AnimationController({
         </div>
 
         {/* Speed control */}
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-purple-300">Speed:</span>
+        <div className="flex items-center justify-center gap-2">
+          <span className="text-xs sm:text-sm text-purple-300">Speed:</span>
           {speedOptions.map((s) => (
             <button
               key={s}
               onClick={() => onSpeedChange(s)}
-              className={`px-3 py-1 rounded-md text-sm transition-colors ${
+              className={`px-2 sm:px-3 py-1 rounded-md text-xs sm:text-sm transition-colors ${
                 speed === s
                   ? 'bg-purple-500 text-white shadow-lg'
                   : 'bg-purple-700 hover:bg-purple-600 text-purple-200'
