@@ -1,0 +1,6 @@
+dept_id,dept_name,location,manager
+1,Engineering,San Francisco,Alice Johnson
+2,Sales,New York,Bob Smith
+3,HR,Chicago,Carol Williams
+4,Marketing,Los Angeles,David Brown
+5,IT,Seattle,Eve Davis
